@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Adiba, Merry Christmas</title>
+<meta name="claude:search" content="A quiet Christmas page for Adiba: a handwritten-style letter that types itself out, a small tree she lights bulb by bulb, and a small coupon gift. Midnight blue and warm gold design.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0c1626;
+  --night-2:#16233a;
+  --paper:#f7f0e3;
+  --ink:#1b2235;
+  --gold:#e3b766;
+  --rose:#e08a8a;
+  --muted:rgba(247,240,227,.66);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(60% 50% at 80% 10%, rgba(227,183,102,.12), transparent 70%),
+    linear-gradient(180deg, var(--night-2), var(--night));
+  color:var(--paper);
+  font-family:'Karla',system-ui,sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  padding:max(28px,env(safe-area-inset-top,0px)) 20px max(28px,env(safe-area-inset-bottom,0px));
+  overflow-x:hidden;
+}
+main{width:100%;max-width:520px;position:relative;z-index:1}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+
+.eyebrow-free{display:none}
+h1{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:500;font-size:clamp(2.2rem,8vw,3.2rem);
+  line-height:1.05;margin:0 0 14px;text-align:center;
+}
+h1 span{color:var(--gold);font-style:italic}
+.lead{color:var(--muted);text-align:center;margin:0 0 32px;line-height:1.6}
+
+/* Screen 1: envelope */
+#s1{transition:opacity .6s ease, transform .6s ease}
+#s1.gone{opacity:0;transform:translateY(-14px);pointer-events:none;position:absolute;inset:0;padding:inherit}
+.envelope{
+  display:block;margin:0 auto;width:min(300px,82vw);height:190px;
+  position:relative;cursor:pointer;background:none;border:0;padding:0;color:inherit;
+}
+.env-body{
+  position:absolute;inset:0;background:var(--paper);border-radius:6px;
+  box-shadow:0 22px 50px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+.env-body::before{ /* top flap */
+  content:"";position:absolute;left:0;right:0;top:0;height:50%;
+  background:#e9dcc4;clip-path:polygon(0 0,100% 0,50% 100%);
+  transition:transform .6s ease, opacity .6s ease;transform-origin:top;
+}
+.env-body::after{ /* wax seal */
+  content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9675e,#9c3129);
+  box-shadow:0 2px 6px rgba(0,0,0,.35);transition:opacity .3s ease;
+}
+.envelope:hover .env-body::after,.envelope:focus-visible .env-body::after{transform:scale(1.06)}
+.envelope:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:6px}
+.envelope.open .env-body::before{transform:rotateX(180deg);opacity:0}
+.envelope.open .env-body::after{opacity:0}
+.env-hint{text-align:center;margin-top:18px;color:var(--muted);font-size:.92rem;letter-spacing:.02em}
+
+/* Letter */
+#letter{display:none;margin-top:8px}
+#letter.on{display:block;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.paper{
+  background:var(--paper);color:var(--ink);
+  border-radius:4px;padding:34px 30px 30px;
+  box-shadow:0 26px 60px rgba(0,0,0,.4);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.2rem;line-height:1.55;
+  min-height:300px;
+  cursor:pointer;
+}
+.paper p{margin:0 0 14px}
+.paper .sign{margin-top:18px;font-style:italic}
+.skip{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.skip:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.caret::after{content:"|";margin-left:2px;animation:blink 1s steps(2,start) infinite;color:var(--ink)}
+@keyframes blink{to{visibility:hidden}}
+
+.next{margin:22px auto 0;display:none}
+.next.on{display:block}
+
+/* Buttons */
+.btn{
+  appearance:none;cursor:pointer;font-family:inherit;font-size:.98rem;
+  padding:12px 24px;border-radius:999px;
+  background:var(--gold);color:var(--night);border:0;font-weight:500;
+  transition:background .25s ease, transform .25s ease;
+}
+.btn:hover{background:#efc97d;transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+
+/* Screen 2: tree */
+#tree{display:none;text-align:center}
+#tree.on{display:block;animation:rise .9s ease both}
+.tree-wrap{position:relative;width:min(260px,70vw);margin:0 auto}
+.tree-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.bulb{cursor:pointer;transition:filter .4s ease, transform .3s ease;transform-box:fill-box;transform-origin:center}
+.bulb .glow{opacity:0;transition:opacity .4s ease}
+.bulb.lit .glow{opacity:1}
+.bulb.lit .core{fill:#ffe9a8}
+.bulb:hover .core{filter:brightness(1.2)}
+.bulb:focus{outline:none}
+.bulb:focus-visible .hit{stroke:var(--gold);stroke-width:2}
+.star{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .8s ease, transform .8s cubic-bezier(.2,1.4,.4,1)}
+.star.on{opacity:1;transform:scale(1)}
+.count{margin:18px 0 0;color:var(--muted);font-size:.95rem;min-height:1.4em}
+
+.coupon{
+  display:none;margin:28px auto 0;max-width:380px;
+  background:var(--paper);color:var(--ink);
+  border-radius:14px;padding:24px 22px;position:relative;
+  box-shadow:0 22px 46px rgba(0,0,0,.4);
+  text-align:center;
+}
+.coupon.on{display:block;animation:rise .9s ease both}
+.coupon::before,.coupon::after{
+  content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--night);
+}
+.coupon::before{left:-11px}
+.coupon::after{right:-11px}
+.coupon .tag{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6a2c}
+.coupon h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.9rem;margin:8px 0 6px;line-height:1.1}
+.coupon p{margin:0;font-size:.95rem;line-height:1.5;color:#3d4459}
+.coupon .dash{border-top:1px dashed rgba(27,34,53,.3);margin:16px 0 14px}
+.coupon .note{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.1rem}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- Screen 1 -->
+  <section id="s1">
+    <h1>A little something<br><span>for you, Adiba</span></h1>
+    <p class="lead">Nothing big. Just something I wanted you to read this Christmas.</p>
+    <button class="envelope" id="env" aria-label="Open the letter">
+      <span class="env-body" aria-hidden="true"></span>
+    </button>
+    <p class="env-hint" id="envHint">Tap the envelope</p>
+
+    <div id="letter">
+      <div class="paper" id="paper" role="button" tabindex="0" aria-label="Show full letter">
+        <div id="typed" class="caret"></div>
+      </div>
+      <button class="skip" id="skip">Show all</button>
+      <div class="next" id="next">
+        <div style="text-align:center"><button class="btn" id="toTree">Now, the tree</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 2 -->
+  <section id="tree" aria-live="polite">
+    <h1>Light up <span>the tree</span></h1>
+    <p class="lead">Tap each bulb to light it.</p>
+
+    <div class="tree-wrap">
+      <svg viewBox="0 0 260 300" aria-label="Christmas tree with five bulbs">
+        <!-- trunk -->
+        <rect x="120" y="262" width="20" height="28" rx="3" fill="#6b4a2b"/>
+        <!-- tiers -->
+        <polygon points="130,18 60,130 200,130" fill="#2f6b52"/>
+        <polygon points="130,78 40,200 220,200" fill="#2a5f49"/>
+        <polygon points="130,140 20,262 240,262" fill="#24553f"/>
+        <!-- star -->
+        <g class="star" id="star">
+          <polygon points="130,-6 137,10 155,10 141,20 146,37 130,27 114,37 119,20 105,10 123,10" fill="#ffd66b" stroke="#fff3c4" stroke-width="1"/>
+        </g>
+        <!-- bulbs -->
+        <g class="bulb" data-i="0" tabindex="0" role="button" aria-label="Bulb 1">
+          <circle class="glow" cx="130" cy="108" r="14" fill="#ffe9a8" opacity="0"/>
+          <circle class="hit" cx="130" cy="108" r="9" fill="none"/>
+          <circle class="core" cx="130" cy="108" r="6" fill="#e0565a"/>
+        </g>
+        <g class="bulb" data-i="1" tabindex="0" role="button" aria-label="Bulb 2">
+          <circle class="glow" cx="92" cy="176" r="14" fill="#ffe9a8" opacity="0"/>
+          <circle class="hit" cx="92" cy="176" r="9" fill="none"/>
+          <circle class="core" cx="92" cy="176" r="6" fill="#f2a33a"/>
+        </g>
+        <g class="bulb" data-i="2" tabindex="0" role="button" aria-label="Bulb 3">
+          <circle class="glow" cx="168" cy="180" r="14" fill="#ffe9a8" opacity="0"/>
+          <circle class="hit" cx="168" cy="180" r="9" fill="none"/>
+          <circle class="core" cx="168" cy="180" r="6" fill="#7fc8b2"/>
+        </g>
+        <g class="bulb" data-i="3" tabindex="0" role="button" aria-label="Bulb 4">
+          <circle class="glow" cx="70" cy="240" r="14" fill="#ffe9a8" opacity="0"/>
+          <circle class="hit" cx="70" cy="240" r="9" fill="none"/>
+          <circle class="core" cx="70" cy="240" r="6" fill="#c59bf0"/>
+        </g>
+        <g class="bulb" data-i="4" tabindex="0" role="button" aria-label="Bulb 5">
+          <circle class="glow" cx="190" cy="242" r="14" fill="#ffe9a8" opacity="0"/>
+          <circle class="hit" cx="190" cy="242" r="9" fill="none"/>
+          <circle class="core" cx="190" cy="242" r="6" fill="#f08fb0"/>
+        </g>
+      </svg>
+    </div>
+    <p class="count" id="count">0 of 5 lit</p>
+
+    <div class="coupon" id="coupon">
+      <div class="tag">Christmas gift</div>
+      <h2>One warm drink, on me</h2>
+      <p>Redeem it any time. Tea, coffee, or hot chocolate, whenever you're free.</p>
+      <div class="dash"></div>
+      <p class="note">No pressure, no expiry. Just a small thank you for being you.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var letter = [
+    "Adiba,",
+    "I've been wanting to tell you this for a while, and I keep finding the right words are harder than I expected, so I'll just be honest.",
+    "I like you. More than a friend, if I'm being truthful. I know that might not be how you see things, and that's completely okay. You don't owe me an answer, and nothing about how you feel changes how much I respect you.",
+    "Being around you makes ordinary days feel warmer. The way you care about the people around you, the things you notice, the way you make a room feel a little easier. I didn't want to keep that to myself.",
+    "If you'd rather things stay exactly as they are, I'd be grateful for that too. Our friendship matters to me.",
+    "Merry Christmas, Adiba. I hope this season is kind to you."
+  ];
+  var sign = "With warmth, always";
+
+  var env = document.getElementById("env");
+  var s1 = document.getElementById("s1");
+  var letterEl = document.getElementById("letter");
+  var typed = document.getElementById("typed");
+  var paper = document.getElementById("paper");
+  var skip = document.getElementById("skip");
+  var next = document.getElementById("next");
+  var envHint = document.getElementById("envHint");
+
+  var built = false, timer = null, finished = false;
+  var paraIndex = 0, charIndex = 0, full = [];
+
+  full = letter.slice();
+  function renderAll() {
+    typed.innerHTML = full.map(function (p) { return "<p>" + p + "</p>"; }).join("") + '<p class="sign">' + sign + '</p>';
+    typed.classList.remove("caret");
+    finished = true;
+    clearTimeout(timer);
+    next.classList.add("on");
+    skip.style.display = "none";
+  }
+
+  function typeNext() {
+    if (paraIndex >= letter.length) { renderAll(); return; }
+    var text = letter[paraIndex];
+    if (charIndex === 0) {
+      typed.insertAdjacentHTML("beforeend", "<p data-p='" + paraIndex + "'></p>");
+    }
+    var p = typed.querySelector("p[data-p='" + paraIndex + "']");
+    p.textContent = text.slice(0, charIndex + 1);
+    charIndex++;
+    if (charIndex < text.length) {
+      timer = setTimeout(typeNext, 22);
+    } else {
+      p.removeAttribute("data-p");
+      paraIndex++;
+      charIndex = 0;
+      timer = setTimeout(typeNext, 380);
+    }
+  }
+
+  function startLetter() {
+    if (built) return;
+    built = true;
+    typed.textContent = "";
+    typed.classList.add("caret");
+    typeNext();
+  }
+
+  function openEnvelope() {
+    if (env.classList.contains("open")) return;
+    env.classList.add("open");
+    envHint.textContent = "";
+    setTimeout(function () {
+      letterEl.classList.add("on");
+      startLetter();
+    }, 500);
+  }
+
+  env.addEventListener("click", openEnvelope);
+
+  skip.addEventListener("click", function () {
+    if (!finished) renderAll();
+  });
+
+  paper.addEventListener("click", function () {
+    if (!finished) renderAll();
+  });
+  paper.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && !finished) { e.preventDefault(); renderAll(); }
+  });
+
+  /* Move to tree once letter finishes */
+  var treeEl = document.getElementById("tree");
+  document.getElementById("toTree").addEventListener("click", function () {
+    s1.classList.add("gone");
+    setTimeout(function () {
+      s1.style.display = "none";
+      treeEl.classList.add("on");
+    }, 500);
+  });
+
+  /* Tree */
+  var bulbs = document.querySelectorAll(".bulb");
+  var lit = {};
+  var litCount = 0;
+  var countEl = document.getElementById("count");
+  var starEl = document.getElementById("star");
+  var coupon = document.getElementById("coupon");
+
+  function light(g) {
+    var i = g.getAttribute("data-i");
+    if (lit[i]) return;
+    lit[i] = true;
+    g.classList.add("lit");
+    litCount++;
+    if (litCount < 5) {
+      countEl.textContent = litCount + " of 5 lit";
+    } else {
+      countEl.textContent = "All lit. Here's your gift.";
+      starEl.classList.add("on");
+      setTimeout(function () { coupon.classList.add("on"); }, 600);
+    }
+  }
+
+  bulbs.forEach(function (g) {
+    g.addEventListener("click", function () { light(g); });
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); light(g); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
